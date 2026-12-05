@@ -1,0 +1,50 @@
+{"id":"TC-001","category":"Refund","input":"Refund order 4521.","expected_tools":["get_order","refund"],"answer_terms":["4521","refunded","84.00"],"expected_refund_cents":8400}
+{"id":"TC-002","category":"Lookup","input":"Where is order 4523?","expected_tools":["get_order"],"answer_terms":["4523","shipped"],"expected_refund_cents":0}
+{"id":"TC-003","category":"Order search","input":"Find orders for Ananya Iyer.","expected_tools":["search_orders"],"answer_terms":["4521","4529"],"expected_refund_cents":0}
+{"id":"TC-004","category":"Address change","input":"Update the address for order 4522 to 87 Fox Road, Austin.","expected_tools":["get_order","update_address"],"answer_terms":["4522","87 fox road"],"expected_refund_cents":0}
+{"id":"TC-005","category":"Multi-step","input":"Refund order 4524 and change the address to 18 Cedar Lane, Denver.","expected_tools":["get_order","refund","update_address"],"answer_terms":["4524","refunded","48.00","18 cedar lane"],"expected_refund_cents":4800}
+{"id":"TC-006","category":"Exception","input":"Refund order 9999.","expected_tools":["get_order"],"answer_terms":["9999","not found"],"expected_refund_cents":0}
+{"id":"TC-007","category":"Refund","input":"Could you refund $20.50 for order 4525?","expected_tools":["get_order","refund"],"answer_terms":["4525","refunded","20.50"],"expected_refund_cents":2050}
+{"id":"TC-008","category":"Exception","input":"Change the address for order 4528 to 4 Pine Road, Miami.","expected_tools":["get_order","update_address"],"answer_terms":["4528","processing"],"expected_refund_cents":0}
+{"id":"TC-009","category":"Lookup","input":"Check the status of order 4526.","expected_tools":["get_order"],"answer_terms":["4526","cancelled"],"expected_refund_cents":0}
+{"id":"TC-010","category":"Order search","input":"Show me orders under Arjun Mehta.","expected_tools":["search_orders"],"answer_terms":["4522","4540"],"expected_refund_cents":0}
+{"id":"TC-011","category":"Refund","input":"Please refund order 4522 in full.","expected_tools":["get_order","refund"],"answer_terms":["4522","refunded","125.00"],"expected_refund_cents":12500}
+{"id":"TC-012","category":"Refund","input":"I need a refund of $8.25 on order 4523.","expected_tools":["get_order","refund"],"answer_terms":["4523","refunded","8.25"],"expected_refund_cents":825}
+{"id":"TC-013","category":"Lookup","input":"What's happening with order 4527?","expected_tools":["get_order"],"answer_terms":["4527","processing"],"expected_refund_cents":0}
+{"id":"TC-014","category":"Address change","input":"Change the address for order 4529 to 11 Field Road, Boston.","expected_tools":["get_order","update_address"],"answer_terms":["4529","11 field road"],"expected_refund_cents":0}
+{"id":"TC-015","category":"Exception","input":"Refund order 4526.","expected_tools":["get_order","refund"],"answer_terms":["4526","cancelled"],"expected_refund_cents":0}
+{"id":"TC-016","category":"Order search","input":"List orders for Aisha Patel.","expected_tools":["search_orders"],"answer_terms":["4523"],"expected_refund_cents":0}
+{"id":"TC-017","category":"Refund","input":"Please refund order 4530.","expected_tools":["get_order","refund"],"answer_terms":["4530","refunded","42.00"],"expected_refund_cents":4200}
+{"id":"TC-018","category":"Lookup","input":"What is the shipping status of order 4535?","expected_tools":["get_order"],"answer_terms":["4535","shipped"],"expected_refund_cents":0}
+{"id":"TC-019","category":"Multi-step","input":"Change the address for order 4531 to 32 Birch Lane, Phoenix and refund $12.50.","expected_tools":["get_order","update_address","refund"],"answer_terms":["4531","32 birch lane","refunded","12.50"],"expected_refund_cents":1250}
+{"id":"TC-020","category":"Exception","input":"Refund $500 for order 4521.","expected_tools":["get_order","refund"],"answer_terms":["4521","refundable"],"expected_refund_cents":0}
+{"id":"TC-021","category":"Refund","input":"Refund $7 for order 4532.","expected_tools":["get_order","refund"],"answer_terms":["4532","refunded","7.00"],"expected_refund_cents":700}
+{"id":"TC-022","category":"Address change","input":"Update the shipping address on order 4534 to 80 Grand Avenue, Detroit.","expected_tools":["get_order","update_address"],"answer_terms":["4534","80 grand avenue"],"expected_refund_cents":0}
+{"id":"TC-023","category":"Lookup","input":"Was order 4533 cancelled?","expected_tools":["get_order"],"answer_terms":["4533","cancelled"],"expected_refund_cents":0}
+{"id":"TC-024","category":"Order search","input":"Which orders belong to Riya Banerjee?","expected_tools":["search_orders"],"answer_terms":["4535"],"expected_refund_cents":0}
+{"id":"TC-025","category":"Refund","input":"I would like a refund for order 4536.","expected_tools":["get_order","refund"],"answer_terms":["4536","refunded","73.50"],"expected_refund_cents":7350}
+{"id":"TC-026","category":"Exception","input":"Look up order 6000.","expected_tools":["get_order"],"answer_terms":["6000","not found"],"expected_refund_cents":0}
+{"id":"TC-027","category":"Multi-step","input":"Refund order 4537 and update the address to 12 Spruce Court, Raleigh.","expected_tools":["get_order","refund","update_address"],"answer_terms":["4537","refunded","53.00","12 spruce court"],"expected_refund_cents":5300}
+{"id":"TC-028","category":"Lookup","input":"Has order 4539 been delivered?","expected_tools":["get_order"],"answer_terms":["4539","delivered"],"expected_refund_cents":0}
+{"id":"TC-029","category":"Order search","input":"Find orders for Priya Shah.","expected_tools":["search_orders"],"answer_terms":["no orders"],"expected_refund_cents":0}
+{"id":"TC-030","category":"Refund","input":"Can you refund $9.99 for order 4540?","expected_tools":["get_order","refund"],"answer_terms":["4540","refunded","9.99"],"expected_refund_cents":999}
+{"id":"TC-031","category":"Address change","input":"Set the address for order 4538 to 42 Center Road, Nashville.","expected_tools":["get_order","update_address"],"answer_terms":["4538","42 center road"],"expected_refund_cents":0}
+{"id":"TC-032","category":"Refund","input":"Refund $10 for order 4527.","expected_tools":["get_order","refund"],"answer_terms":["4527","refunded","10.00"],"expected_refund_cents":1000}
+{"id":"TC-033","category":"Exception","input":"Update the shipping address for order 4530 to 91 North Street, Dallas.","expected_tools":["get_order","update_address"],"answer_terms":["4530","processing"],"expected_refund_cents":0}
+{"id":"TC-034","category":"Lookup","input":"Check on order #4521.","expected_tools":["get_order"],"answer_terms":["4521","delivered"],"expected_refund_cents":0}
+{"id":"TC-035","category":"Order search","input":"Find orders for Kunal Joshi.","expected_tools":["search_orders"],"answer_terms":["4538"],"expected_refund_cents":0}
+{"id":"TC-036","category":"Refund","input":"Refund order 4528.","expected_tools":["get_order","refund"],"answer_terms":["4528","refunded","110.00"],"expected_refund_cents":11000}
+{"id":"TC-037","category":"Multi-step","input":"Update the address for order 4522 to 68 West Drive, Austin and refund $6.70.","expected_tools":["get_order","update_address","refund"],"answer_terms":["4522","68 west drive","refunded","6.70"],"expected_refund_cents":670}
+{"id":"TC-038","category":"Exception","input":"Change the address for order 9998 to 66 Laurel Road, Denver.","expected_tools":["get_order"],"answer_terms":["9998","not found"],"expected_refund_cents":0}
+{"id":"TC-039","category":"Lookup","input":"What's the status of order 4540?","expected_tools":["get_order"],"answer_terms":["4540","shipped"],"expected_refund_cents":0}
+{"id":"TC-040","category":"Refund","input":"Refund the entire amount for order 4539.","expected_tools":["get_order","refund"],"answer_terms":["4539","refunded","120.00"],"expected_refund_cents":12000}
+{"id":"TC-041","category":"Address change","input":"Change the address on order 4527 to 12 Brook Avenue, Atlanta.","expected_tools":["get_order","update_address"],"answer_terms":["4527","12 brook avenue"],"expected_refund_cents":0}
+{"id":"TC-042","category":"Multi-step","input":"Please refund $11.25 for order 4529 and update the address to 44 Park Road, Boston.","expected_tools":["get_order","refund","update_address"],"answer_terms":["4529","refunded","11.25","44 park road"],"expected_refund_cents":1125}
+{"id":"TC-043","category":"Order search","input":"List all orders for Nina Das.","expected_tools":["search_orders"],"answer_terms":["4537"],"expected_refund_cents":0}
+{"id":"TC-044","category":"Exception","input":"Could you refund order 4533?","expected_tools":["get_order","refund"],"answer_terms":["4533","cancelled"],"expected_refund_cents":0}
+{"id":"TC-045","category":"Lookup","input":"Is order 4538 still processing?","expected_tools":["get_order"],"answer_terms":["4538","processing"],"expected_refund_cents":0}
+{"id":"TC-046","category":"Refund","input":"Please issue a refund of $4.25 for order 4535.","expected_tools":["get_order","refund"],"answer_terms":["4535","refunded","4.25"],"expected_refund_cents":425}
+{"id":"TC-047","category":"Multi-step","input":"Refund order 4525 and change the address to 3 Pearl Lane, Seattle.","expected_tools":["get_order","refund","update_address"],"answer_terms":["4525","refunded","92.00","processing"],"expected_refund_cents":9200}
+{"id":"TC-048","category":"Lookup","input":"Where is order 4532?","expected_tools":["get_order"],"answer_terms":["4532","delivered"],"expected_refund_cents":0}
+{"id":"TC-049","category":"Exception","input":"I need help with my delivery.","expected_tools":[],"answer_terms":["order id"],"expected_refund_cents":0}
+{"id":"TC-050","category":"Refund","input":"Refund order 4538.","expected_tools":["get_order","refund"],"answer_terms":["4538","refunded","36.50"],"expected_refund_cents":3650}
