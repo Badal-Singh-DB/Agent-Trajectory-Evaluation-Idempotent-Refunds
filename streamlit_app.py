@@ -54,7 +54,7 @@ def respond(request):
     if not isinstance(path, str):
         return 400, {"detail": "Invalid API path."}
     if method == "GET":
-        allowed = re.fullmatch(r"/(?:health|orders|requests|evaluations(?:/[0-9a-f-]{36})?)", path)
+        allowed = re.fullmatch(r"/(?:health|orders|requests|evaluations(?:/[0-9a-f]{32})?)", path)
     else:
         allowed = method == "POST" and path in {"/requests", "/evaluations"}
     if not allowed or (body is not None and (not isinstance(body, str) or len(body) > 8192)):
