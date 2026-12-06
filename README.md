@@ -16,6 +16,21 @@ npm --prefix frontend run build
 
 Open [the Trajectory workspace](http://127.0.0.1:8010). FastAPI serves the compiled UI from `frontend/dist` and the API from the same origin. The first startup runs the deterministic suite and stores its results alongside later runs. For frontend development, keep the API running and use `npm --prefix frontend run dev`. Vite proxies `/api` to port 8010 by default. If you change that port, set `TRAJECTORY_API_PORT` in the shell that starts Vite.
 
+## Deploy on Streamlit Community Cloud
+
+In [Streamlit Community Cloud](https://share.streamlit.io/), create an app with these settings.
+
+| Setting | Value |
+| --- | --- |
+| Repository | `Badal-Singh-DB/Agent-Trajectory-Evaluation-Idempotent-Refunds` |
+| Branch | `main` |
+| Main file path | `streamlit_app.py` |
+| Python version | `3.12` |
+
+Streamlit serves the existing React dashboard as a custom component and runs FastAPI on an internal port. The deterministic engine works immediately. To enable the NVIDIA engine, add `NVIDIA_API_KEY = "your-key"` to the app's **Advanced settings → Secrets**. Keep the deployment private when using a paid credential or when you want to restrict access to the shared sandbox ledger. Community Cloud's local SQLite storage can reset on redeploy.
+
+To launch the Streamlit entry point locally, run `python -m pip install -r requirements.txt` and then `python -m streamlit run streamlit_app.py`. After editing the React frontend, run `npm --prefix frontend ci` and `npm --prefix frontend run build:streamlit`, then commit the refreshed `frontend/streamlit_dist` bundle with your source changes. Community Cloud uses the checked-in bundle at startup.
+
 ### NVIDIA Nemotron
 
 Set `NVIDIA_API_KEY` in your shell or in a local `.env` file using [.env.example](.env.example) as a reference. Restart the API after changing it. The playground and evaluation dialog then offer streaming inference with `nvidia/nemotron-3.5-lightning-30b-a3b` through NVIDIA's OpenAI-compatible endpoint. The agent reconstructs streamed tool calls and stores the final reply and tool data. The deterministic engine is available without a credential and supports the benchmark's request patterns.

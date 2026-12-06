@@ -19,6 +19,10 @@ const money = (cents) => new Intl.NumberFormat("en-US", { style: "currency", cur
 const engineName = (engine) => engine === "nvidia" ? "NVIDIA Nemotron" : "Deterministic";
 
 async function api(path, options) {
+  if (import.meta.env.MODE === "streamlit") {
+    const { requestFromStreamlit } = await import("./streamlit.js");
+    return requestFromStreamlit(path, options);
+  }
   const response = await fetch("/api" + path, { ...options, headers: { "Content-Type": "application/json" } });
   if (!response.ok) {
     const body = await response.json().catch(() => ({}));
